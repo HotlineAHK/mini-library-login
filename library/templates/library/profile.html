@@ -1,0 +1,9 @@
+{% extends "library/base.html" %}
+{% block content %}
+<h1>Привет, {{ request.user.username }}!</h1>
+<a href="{% url 'book_list' %}">Открыть каталог →</a>
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button>Выйти</button>
+</form>
+{% endblock %}

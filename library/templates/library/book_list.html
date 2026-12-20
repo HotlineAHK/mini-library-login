@@ -1,0 +1,10 @@
+{% extends "library/base.html" %}
+{% block content %}
+<h1>Каталог</h1>
+{% for book in books %}
+  <p><strong>{{ book.title }}</strong><br>{{ book.author.name }} · {{ book.year }}</p>
+{% empty %}
+  <p>Книг пока нет. Перед добавлением книги создайте автора в админке.</p>
+{% endfor %}
+<a href="{% url 'book_create' %}">Добавить книгу</a> · <a href="{% url 'profile' %}">Кабинет</a>
+{% endblock %}

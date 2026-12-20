@@ -1,0 +1,11 @@
+{% extends "library/base.html" %}
+{% block content %}
+<h1>Вход в кабинет</h1>
+<form method="post">
+  {% csrf_token %}
+  {% if form.errors %}<p role="alert">Неверный логин или пароль</p>{% endif %}
+  {{ form.username.label_tag }} {{ form.username }}
+  {{ form.password.label_tag }} {{ form.password }}
+  <button>Войти</button>
+</form>
+{% endblock %}
